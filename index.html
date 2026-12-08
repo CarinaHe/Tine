@@ -318,20 +318,23 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <div>Berührt <b id="pAnzahl">0</b></div>
   </div>
   <div class="szene">
-    <svg id="pSvg" viewBox="0 0 1200 520" role="img" aria-label="Abendliche Straße, eine Gruppe Leute steht beisammen">
+    <svg id="pSvg" viewBox="0 0 1200 520" role="img" aria-label="Carina und ihre Freundin von hinten, vor ihnen eine abendliche Straße mit Leuten">
       <defs><linearGradient id="pHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a66b"/><stop offset=".8" stop-color="#ffd9a0"/></linearGradient></defs>
-      <rect width="1200" height="420" fill="url(#pHimmel)"/>
-      <circle cx="1060" cy="90" r="34" fill="#fff3c4" opacity=".9"/>
-      <g id="pStrasse"></g>
-      <path d="M270 160l-70 260h140zM930 160l-70 260h140z" fill="#fff3c4" opacity=".35"/>
-      <path d="M270 420V150M930 420V150" stroke="#22183a" stroke-width="6"/><rect x="254" y="138" width="32" height="20" rx="6" fill="#ffd54a" stroke="#22183a" stroke-width="3"/><rect x="914" y="138" width="32" height="20" rx="6" fill="#ffd54a" stroke="#22183a" stroke-width="3"/>
-      <rect y="420" width="1200" height="100" fill="#cfc6b4"/>
-      <path d="M0 420H1200M0 470H1200M80 420v100M240 420v100M400 420v100M560 420v100M720 420v100M880 420v100M1040 420v100" stroke="#b3a993" stroke-width="2"/>
+      <rect width="1200" height="380" fill="url(#pHimmel)"/>
+      <circle cx="1060" cy="70" r="30" fill="#fff3c4" opacity=".9"/>
+      <g transform="translate(0,-60)">
+        <g id="pStrasse"></g>
+        <path d="M270 160l-70 260h140zM930 160l-70 260h140z" fill="#fff3c4" opacity=".35"/>
+        <path d="M270 420V150M930 420V150" stroke="#22183a" stroke-width="6"/><rect x="254" y="138" width="32" height="20" rx="6" fill="#ffd54a" stroke="#22183a" stroke-width="3"/><rect x="914" y="138" width="32" height="20" rx="6" fill="#ffd54a" stroke="#22183a" stroke-width="3"/>
+      </g>
+      <rect y="360" width="1200" height="160" fill="#cfc6b4"/>
+      <path d="M0 360H1200M0 392H1200M0 440H1200M0 505H1200" stroke="#b3a993" stroke-width="2"/>
+      <path d="M600 360L600 520M480 360L330 520M720 360L870 520M360 360L60 520M840 360L1140 520M240 360L-210 520M960 360L1410 520" stroke="#b3a993" stroke-width="2"/>
       <g id="pLeute"></g>
+      <g id="pGBlasen"></g>
       <g id="pD"></g>
       <g id="pC"></g>
       <g id="pWetter"></g>
-      <g id="pGBlasen"></g>
       <g id="pBlase"></g>
       <g id="pFx"></g>
     </svg>
@@ -431,8 +434,9 @@ const FAHRT_ENDE = "Spannend! Das erinnert mich an Buddhismus …";
 // Unterwegs mit Carina
 const UNTERWEGS_DAUER = 60;
 const UNTERWEGS_LEUTE = ["bla bla", "Haha!", "Echt jetzt?", "Und was machst du so?", "bla bla bla", "Voll spannend.", "Kennst du den?", "Wohin geht's noch?"];
-const UNTERWEGS_RUFEN = ["Du! Kennst du schon …?", "Hey, komm mal her!", "Na, wie geht's?", "Du musst das hören!"];
-const UNTERWEGS_CARINA = ["Oh, die kenn ich!", "Hallo du!", "Moment, da ist wer!", "Na, wie geht's euch?"];
+const UNTERWEGS_RUFEN = ["Hey, du! Lange nicht gesehen!", "Na, wie geht's dir?", "Du musst das hören!", "Kennst du schon …?"];
+const UNTERWEGS_ANTWORT_DU = ["Mhm.", "Ach echt?", "Haha!", "Stimmt.", "Erzähl!"];
+const UNTERWEGS_ANTWORT_CARINA = ["Ja, voll!", "Spannend!", "Echt jetzt?", "Bei mir ist das so …", "Haha, ja!"];
 const UNTERWEGS_BERUEHRT = ["Da bist du ja!", "Hihi.", "Schön, dass du da bist.", "Bleib da!"];
 const UNTERWEGS_TRAURIG = ["Hm …", "Wo bist du?", "Na gut …"];
 const UNTERWEGS_WUETEND = ["Na super.", "Grrr.", "Toll. Echt toll."];
@@ -795,20 +799,63 @@ const LAUNE_WETTER = {
   wuetend: '<g fill="none" stroke="#e8385f" stroke-width="4" stroke-linecap="round"><path d="M-22 6l6-8 4 6 6-8 4 6 6-8"/><path d="M-30 24q-8-10 0-20M30 24q8-10 0-20"/></g>'
 };
 
+// Figuren von hinten (für „Unterwegs mit Carina“)
+function hintenCarina() {
+  const s = ' stroke="#22183a" stroke-width="2" stroke-linejoin="round"';
+  return '<path d="M-17-62H-1V-6H-22Z" fill="#c9b99a"' + s + '/><path d="M1-62H17L22-6H1Z" fill="#c9b99a"' + s + '/>' +
+    '<rect x="-31" y="-108" width="11" height="46" rx="5" fill="#5b8dd6"' + s + '/><rect x="20" y="-108" width="11" height="46" rx="5" fill="#5b8dd6"' + s + '/>' +
+    '<circle cx="-25" cy="-60" r="5.5" fill="#f2c9a5"' + s + '/><circle cx="25" cy="-60" r="5.5" fill="#f2c9a5"' + s + '/>' +
+    '<path d="M-25-56L-22-110Q0-118 22-110L25-56Z" fill="#5b8dd6"' + s + '/><path d="M-24-62h48" stroke="#3f6fb8" stroke-width="4"/>' +
+    '<rect x="-6" y="-116" width="12" height="8" fill="#f2c9a5"/>' +
+    '<ellipse cx="-18" cy="-129" rx="4" ry="6" fill="#f2c9a5"' + s + '/><ellipse cx="18" cy="-129" rx="4" ry="6" fill="#f2c9a5"' + s + '/>' +
+    '<circle cy="-131" r="18" fill="#ffe07a"' + s + '/>' +
+    '<path d="M-12-144q6 6 0 14M0-148q4 8 0 16M12-144q-6 6 0 14" stroke="#d9b54a" stroke-width="1.5" fill="none"/>' +
+    '<ellipse cy="-119" rx="9" ry="8" fill="#ffe07a"' + s + '/><path d="M-4-120q4 3 8 0" stroke="#d9b54a" stroke-width="1.5" fill="none"/>' +
+    '<ellipse cy="-127" rx="5.5" ry="3" fill="#e8385f" stroke="#22183a" stroke-width="1.5"/>' +
+    '<path d="M7-113q2 6-1 11" stroke="#e7c35a" stroke-width="2" fill="none" stroke-linecap="round"/>';
+}
+function hintenDu() {
+  const s = ' stroke="#22183a" stroke-width="2" stroke-linejoin="round"';
+  return '<rect x="-15" y="-62" width="14" height="60" fill="#2b2d42"' + s + '/><rect x="1" y="-62" width="14" height="60" fill="#2b2d42"' + s + '/>' +
+    '<rect x="-29" y="-108" width="10" height="44" rx="5" fill="#1f8a8a"' + s + '/><rect x="19" y="-108" width="10" height="44" rx="5" fill="#1f8a8a"' + s + '/>' +
+    '<circle cx="-24" cy="-62" r="5" fill="#f2c9a5"' + s + '/><circle cx="24" cy="-62" r="5" fill="#f2c9a5"' + s + '/>' +
+    '<path d="M-23-58L-20-110Q0-118 20-110L23-58Z" fill="#1f8a8a"' + s + '/><path d="M0-112V-60" stroke="#176b6b" stroke-width="2"/>' +
+    '<rect x="-6" y="-116" width="12" height="8" fill="#f2c9a5"/>' +
+    '<ellipse cx="-17" cy="-129" rx="4" ry="6" fill="#f2c9a5"' + s + '/><ellipse cx="17" cy="-129" rx="4" ry="6" fill="#f2c9a5"' + s + '/>' +
+    '<circle cy="-130" r="17" fill="#f2c9a5"' + s + '/>' +
+    '<path d="M-18-127Q-19-149 0-149Q19-149 18-127Q12-121 0-122Q-12-121-18-127Z" fill="#5a3825"' + s + '/>' +
+    '<path d="M-21-132l7 1M21-132l-7 1" stroke="#22183a" stroke-width="2.5" stroke-linecap="round"/>';
+}
+// Leute von vorne
+function vorneGast(g) {
+  const s = ' stroke="#22183a" stroke-width="2"';
+  return (g.lang ? '<path d="M-20-128Q-22-152 0-152Q22-152 20-128L22-96H-22Z" fill="' + g.haar + '"' + s + '/>' : '') +
+    '<rect x="-15" y="-62" width="13" height="60" fill="' + g.hose + '"' + s + '/><rect x="2" y="-62" width="13" height="60" fill="' + g.hose + '"' + s + '/>' +
+    '<rect x="-18" y="-7" width="17" height="9" rx="4" fill="#3b3550"' + s + '/><rect x="1" y="-7" width="17" height="9" rx="4" fill="#3b3550"' + s + '/>' +
+    '<rect x="-31" y="-108" width="10" height="44" rx="5" fill="' + g.shirt + '"' + s + '/><rect x="21" y="-108" width="10" height="44" rx="5" fill="' + g.shirt + '"' + s + '/>' +
+    '<path d="M-23-58L-21-110Q0-118 21-110L23-58Z" fill="' + g.shirt + '"' + s + '/>' +
+    (g.glas ? '<rect x="22" y="-78" width="9" height="16" rx="2" fill="#ffd54a" opacity=".9"' + s + '/>' : '') +
+    '<circle cy="-130" r="18" fill="' + g.haut + '"' + s + '/>' +
+    '<path d="M-19-128Q-21-151 0-151Q21-151 19-128Q12-140 0-140Q-12-140-19-128Z" fill="' + g.haar + '"' + s + '/>' +
+    '<circle cx="-6" cy="-130" r="2.3" fill="#22183a"/><circle cx="6" cy="-130" r="2.3" fill="#22183a"/>' +
+    '<g class="mund"><path d="M-5-121q5 4 10 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/></g>';
+}
 const S5 = (() => {
-  const LEUTE = [
-    {x: 170, dir: 1, haar: "#22183a", shirt: "#9b5de5", hose: "#2b2d42", haut: "#c98d5a", glas: true},
-    {x: 285, dir: 1, haar: "#c0392b", shirt: "#ffd54a", hose: "#3d5a8c", haut: "#f2c9a5", lang: true},
-    {x: 395, dir: 1, haar: "#5a3825", shirt: "#3d6b4f", hose: "#2b2d42", haut: "#8b5a2b"},
-    {x: 810, dir: -1, haar: "#d9d9e3", shirt: "#e8385f", hose: "#22183a", haut: "#f2c9a5"},
-    {x: 920, dir: -1, haar: "#22183a", shirt: "#5b8dd6", hose: "#8d93a0", haut: "#e8b48c", lang: true, glas: true},
-    {x: 1035, dir: -1, haar: "#8b5a2b", shirt: "#f08a24", hose: "#3d5a8c", haut: "#c98d5a"}
+  // Blick von hinten: Ihr zwei steht im Vordergrund. Vorne kommen Leute vorbei, reden mit euch und gehen wieder.
+  // Deine Figur driftet dabei langsam zur Seite weg.
+  const LOOKS = [
+    {haar: "#22183a", shirt: "#9b5de5", hose: "#2b2d42", haut: "#c98d5a", glas: true},
+    {haar: "#c0392b", shirt: "#ffd54a", hose: "#3d5a8c", haut: "#f2c9a5", lang: true},
+    {haar: "#5a3825", shirt: "#3d6b4f", hose: "#2b2d42", haut: "#8b5a2b"},
+    {haar: "#d9d9e3", shirt: "#e8385f", hose: "#22183a", haut: "#f2c9a5"},
+    {haar: "#22183a", shirt: "#7cc072", hose: "#8d93a0", haut: "#e8b48c", lang: true, glas: true},
+    {haar: "#8b5a2b", shirt: "#f08a24", hose: "#3d5a8c", haut: "#c98d5a"}
   ];
-  const LINKS = 40, RECHTS = 1160, NAH = 50;
-  let modus, zeit, laune, minLaune, du, ca, kuehl, anzahl, plauder, rufTimer, zug, endZeit, stimmung, gBlasen, blaseC;
+  const GROSS = 1.9, VORNE_Y = 604, HINTEN_Y = 424, KLEIN = 0.9;
+  const CA_X = 680, ABSTAND = 98, NAH = 110, MAX_WEG = 520;
+  let modus, zeit, laune, minLaune, du, kuehl, anzahl, endZeit, stimmung, blaseC, blaseD, besucher, naechster, nr;
   const tasten = {links: false, rechts: false};
 
-  // Abendliche Straße im Hintergrund
   let h = "", x = -10, i = 0;
   const farben = ["#c7b7d9", "#e6c9a8", "#b9d6cb", "#f2b8a2", "#d9c3e8"];
   while (x < 1200) {
@@ -818,29 +865,26 @@ const S5 = (() => {
     x += b + 6; i++;
   }
   $("pStrasse").innerHTML = h;
-  $("pLeute").innerHTML = LEUTE.map((g, k) => '<g id="pG' + k + '" transform="translate(' + g.x + ',' + BODEN + ') scale(' + g.dir + ',1)">' + figurGast(g) + '</g>').join("");
-  $("pGBlasen").innerHTML = LEUTE.map((g, k) => blaseHTML("pGB" + k)).join("");
-  $("pC").innerHTML = figurCarina("pC");
-  $("pD").innerHTML = figurDu("pD");
-  $("pBlase").innerHTML = blaseHTML("pB");
+  $("pC").innerHTML = hintenCarina();
+  $("pD").innerHTML = hintenDu();
+  $("pBlase").innerHTML = blaseHTML("pB") + blaseHTML("pDB");
 
   function setzeStimmung(s) {
     if (s === stimmung) return;
     stimmung = s;
-    $("pCM").innerHTML = LAUNE_MUND[s];
     $("pWetter").innerHTML = LAUNE_WETTER[s];
     if (modus === "spiel") {
       if (s === "traurig") blaseC = {text: zufall(UNTERWEGS_TRAURIG), rest: 1.6};
       if (s === "wuetend") blaseC = {text: zufall(UNTERWEGS_WUETEND), rest: 1.6};
     }
   }
+  const seite = () => Math.sign(du.x - CA_X) || -1;
   function reset() {
-    modus = "start"; zeit = 0; laune = 100; minLaune = 100; kuehl = 0; anzahl = 0; plauder = 0.5; rufTimer = 4; endZeit = 0; stimmung = null;
-    zug = {dir: 0, rest: 0};
-    du = {x: 555, ziel: null, dir: 1, phase: 0, laeuft: false};
-    ca = {x: 625, ziel: null, dir: -1, phase: 0, laeuft: false, naechster: 4};
-    gBlasen = LEUTE.map(() => ({text: "", rest: 0}));
-    blaseC = {text: "", rest: 0};
+    (besucher || []).forEach(v => { v.el.remove(); v.bel.remove(); });
+    modus = "start"; zeit = 0; laune = 100; minLaune = 100; kuehl = 0; anzahl = 0; endZeit = 0; stimmung = null; naechster = 1; nr = 0;
+    besucher = [];
+    du = {x: CA_X - ABSTAND, ziel: null, phase: 0, laeuft: false};
+    blaseC = {text: "", rest: 0}; blaseD = {text: "", rest: 0};
     $("pFx").innerHTML = "";
     setzeStimmung("froh"); anzeige();
     $("pStart").hidden = false; $("pEnde").hidden = true;
@@ -853,74 +897,86 @@ const S5 = (() => {
     const l = $("pLaune"); l.style.width = Math.max(0, laune) + "%";
     l.style.background = laune > 60 ? "#7cc072" : laune > 30 ? "#5b8dd6" : "#e8385f";
   }
+  function neuerBesuch() {
+    const zuDir = Math.random() < 0.65;
+    if (besucher.some(v => v.zu === (zuDir ? "du" : "ca") && v.phase !== "gehen")) return;
+    const sd = seite(), aussen = zuDir ? sd : -sd;
+    const von = Math.random() < 0.5 ? -1 : 1;
+    const look = LOOKS[nr++ % LOOKS.length];
+    const el = document.createElementNS(NS, "g"); el.innerHTML = vorneGast(look);
+    $("pLeute").appendChild(el);
+    const bel = document.createElementNS(NS, "g"), bid = "pV" + nr; bel.innerHTML = blaseHTML(bid);
+    $("pGBlasen").appendChild(bel);
+    besucher.push({el, bel, bid, b: {text: "", rest: 0}, x: von < 0 ? -60 : 1260, von, aussen, zu: zuDir ? "du" : "ca", phase: "kommen", t: 0, dauer: 3.5 + Math.random() * 1.5, schritt: 0, laeuft: true});
+  }
+  // Vorne, leicht seitlich von der Person, mit der geredet wird
+  const standplatz = v => Math.min(1130, Math.max(70, (v.zu === "du" ? du.x : CA_X) + v.aussen * 110));
   function tick(dt) {
     if (modus === "spiel") {
       zeit += dt;
       const a = anteil();
       laune -= (7 + 6 * a) * dt; minLaune = Math.min(minLaune, laune);
-      // Ihr werdet auseinandergezogen: ständig ein bisschen, ab und zu kräftig
-      const weg = Math.sign(du.x - ca.x) || (Math.random() < 0.5 ? -1 : 1);
-      let drift = (35 + 55 * a) * weg;
-      rufTimer -= dt;
-      if (rufTimer <= 0) {
-        rufTimer = 5 - 2 * a + Math.random() * 2;
-        const k = LEUTE.map((g, n) => ({g, n})).filter(o => Math.sign(o.g.x - ca.x) === weg);
-        const o = zufall(k.length ? k : LEUTE.map((g, n) => ({g, n})));
-        zug = {dir: Math.sign(o.g.x - du.x) || weg, rest: 1.4};
-        gBlasen[o.n] = {text: zufall(UNTERWEGS_RUFEN), rest: 1.8};
-      }
-      if (zug.rest > 0) { zug.rest -= dt; drift += zug.dir * (90 + 40 * a); }
-      // Du gehst zurück zu Carina
-      let eigen = 0;
-      if (tasten.links || tasten.rechts) { du.ziel = null; eigen = tasten.links ? -1 : 1; }
-      else if (du.ziel !== null) { const d = du.ziel - du.x; if (Math.abs(d) < 6) du.ziel = null; else eigen = Math.sign(d); }
-      const v = eigen * 280 + drift;
-      du.x = Math.min(RECHTS, Math.max(LINKS, du.x + v * dt));
-      du.laeuft = Math.abs(v) > 5; du.phase += dt * (eigen ? 11 : 5);
-      du.dir = eigen || Math.sign(drift) || du.dir;
-      // Carina bleibt meistens stehen, macht aber ab und zu einen Schritt zur Seite
-      if (ca.ziel !== null) {
-        const d = ca.ziel - ca.x, s = 80 * dt;
-        if (Math.abs(d) <= s) { ca.x = ca.ziel; ca.ziel = null; ca.laeuft = false; } else { ca.dir = Math.sign(d); ca.x += ca.dir * s; ca.phase += dt * 9; ca.laeuft = true; }
-      } else {
-        ca.naechster -= dt;
-        if (ca.naechster <= 0) {
-          ca.naechster = 5 + Math.random() * 3 - 2 * a;
-          const r = Math.sign(ca.x - du.x) || 1;
-          ca.ziel = Math.min(950, Math.max(250, ca.x + r * (50 + Math.random() * 70)));
-          if (Math.random() < 0.6) blaseC = {text: zufall(UNTERWEGS_CARINA), rest: 1.5};
+      naechster -= dt;
+      if (naechster <= 0 && besucher.length < 3) { neuerBesuch(); naechster = 2.4 + Math.random() * 1.6 - 1.1 * a; }
+      let zug = 0;
+      for (let k = besucher.length - 1; k >= 0; k--) {
+        const v = besucher[k];
+        if (v.phase === "kommen" || v.phase === "reden") {
+          const z = standplatz(v), d = z - v.x, s = 140 * dt;
+          if (Math.abs(d) <= s) { v.x = z; v.laeuft = false; if (v.phase === "kommen") { v.phase = "reden"; v.t = 0; } }
+          else { v.x += Math.sign(d) * s; v.laeuft = true; }
+        }
+        if (v.phase === "reden") {
+          v.t += dt;
+          if (v.schritt === 0 && v.t > 0.2) { v.schritt = 1; v.b = {text: zufall(v.zu === "du" ? UNTERWEGS_RUFEN.concat(UNTERWEGS_LEUTE) : UNTERWEGS_LEUTE), rest: 1.5}; }
+          if (v.schritt === 1 && v.t > 1.7) { v.schritt = 2; if (v.zu === "du") blaseD = {text: zufall(UNTERWEGS_ANTWORT_DU), rest: 1.3}; else blaseC = {text: zufall(UNTERWEGS_ANTWORT_CARINA), rest: 1.3}; }
+          if (v.schritt === 2 && v.t > 3) { v.schritt = 3; v.b = {text: zufall(UNTERWEGS_LEUTE), rest: 1.2}; }
+          if (v.zu === "du") zug += 1;
+          if (v.t > v.dauer) { v.phase = "gehen"; v.b.rest = 0; }
+        }
+        if (v.phase === "gehen") {
+          v.x += v.von * -1 * 150 * dt * -1; v.laeuft = true;
+          if (v.x < -80 || v.x > 1280) { v.el.remove(); v.bel.remove(); besucher.splice(k, 1); }
         }
       }
-      // Berühren
+      // Die Aufmerksamkeit driftet: langsam zur Seite, stärker, wenn dich jemand anredet
+      const sd = seite();
+      const drift = sd * ((10 + 14 * a) + zug * (20 + 16 * a));
+      let eigen = 0;
+      if (tasten.links || tasten.rechts) { du.ziel = null; eigen = tasten.links ? -1 : 1; }
+      else if (du.ziel !== null) { const d = du.ziel - du.x; if (Math.abs(d) < 4) du.ziel = null; else eigen = Math.sign(d); }
+      let nx = du.x + (eigen * 300 + drift) * dt;
+      const grenze = CA_X + sd * ABSTAND;
+      if (sd < 0 ? nx >= grenze : nx <= grenze) { nx = grenze; if (eigen === -sd) { du.ziel = null; eigen = 0; } }
+      nx = sd < 0 ? Math.max(CA_X - MAX_WEG, nx) : Math.min(CA_X + MAX_WEG, nx);
+      du.laeuft = eigen !== 0; du.phase += dt * (eigen ? 11 : 3);
+      du.x = nx;
       kuehl = Math.max(0, kuehl - dt);
-      if (Math.abs(du.x - ca.x) < NAH && kuehl === 0) {
+      if (Math.abs(du.x - CA_X) < NAH && kuehl === 0 && laune < 97) {
         laune = 100; anzahl++; kuehl = 1.2;
         blaseC = {text: zufall(UNTERWEGS_BERUEHRT), rest: 1.4};
-        for (let n = 0; n < 3; n++) setTimeout(() => effekt("pFx", (du.x + ca.x) / 2 + (n - 1) * 22, BODEN - 170, "♥", "#e8385f"), n * 120);
+        for (let n = 0; n < 3; n++) setTimeout(() => effekt("pFx", (du.x + CA_X) / 2 + (n - 1) * 28, 300, "♥", "#e8385f"), n * 120);
       }
-      plauder -= dt;
-      if (plauder <= 0) { plauder = 0.9 + Math.random() * 0.8; const n = Math.floor(Math.random() * LEUTE.length); if (gBlasen[n].rest <= 0) gBlasen[n] = {text: zufall(UNTERWEGS_LEUTE), rest: 1.6}; }
       setzeStimmung(laune > 60 ? "froh" : laune > 30 ? "traurig" : "wuetend");
-      if (laune <= 0) { laune = 0; modus = "sauer"; endZeit = 0; blaseC = {text: UNTERWEGS_ENDE_SAUER, rest: 999}; du.laeuft = ca.laeuft = false; }
-      else if (zeit >= UNTERWEGS_DAUER) { modus = "gut"; endZeit = 0; laune = 100; setzeStimmung("froh"); blaseC = {text: UNTERWEGS_ENDE_GUT, rest: 999}; du.ziel = ca.x - 42 * (Math.sign(ca.x - du.x) || 1); }
+      if (laune <= 0) { laune = 0; modus = "sauer"; endZeit = 0; blaseC = {text: UNTERWEGS_ENDE_SAUER, rest: 999}; du.laeuft = false; }
+      else if (zeit >= UNTERWEGS_DAUER) { modus = "gut"; endZeit = 0; laune = 100; setzeStimmung("froh"); blaseC = {text: UNTERWEGS_ENDE_GUT, rest: 999}; du.ziel = CA_X + seite() * ABSTAND; besucher.forEach(v => { v.phase = "gehen"; v.b.rest = 0; }); }
       anzeige();
-    } else if (modus === "gut") {
+    } else if (modus === "gut" || modus === "sauer") {
       endZeit += dt;
-      if (du.ziel !== null) {
-        const d = du.ziel - du.x, s = 260 * dt;
-        if (Math.abs(d) <= s) { du.x = du.ziel; du.ziel = null; du.laeuft = false; du.dir = Math.sign(ca.x - du.x) || 1; effekt("pFx", du.x, BODEN - 180, "puuuh…"); }
-        else { du.dir = Math.sign(d); du.x += du.dir * s; du.phase += dt * 11; du.laeuft = true; }
+      for (let k = besucher.length - 1; k >= 0; k--) { const v = besucher[k]; v.x += v.von * 150 * dt * -1 * -1; v.laeuft = true; }
+      if (modus === "gut" && du.ziel !== null) {
+        const d = du.ziel - du.x, s = 240 * dt;
+        if (Math.abs(d) <= s) { du.x = du.ziel; du.ziel = null; du.laeuft = false; effekt("pFx", du.x, 290, "puuuh…"); }
+        else { du.x += Math.sign(d) * s; du.phase += dt * 11; du.laeuft = true; }
       }
-      if (endZeit > 2.6) {
+      if (modus === "gut" && endZeit > 2.6) {
         modus = "ende";
         $("pEndtitel").textContent = "Gut gegangen!";
         $("pEndtext").textContent = (minLaune > 60 ? "Carina war die ganze Zeit gut gelaunt." : minLaune > 30 ? "Carina war zwischendurch ein bisschen traurig, aber nie wütend." : "Carina war kurz vorm Explodieren, aber du hast sie gerettet.") + " Du hast sie " + anzahl + " Mal berührt.";
         $("pGewinn").innerHTML = belohnung(minLaune > 30 ? 2 : 1);
         $("pEnde").hidden = false; $("pNochmal").focus();
       }
-    } else if (modus === "sauer") {
-      endZeit += dt;
-      if (endZeit > 2.2) {
+      if (modus === "sauer" && endZeit > 2.2) {
         modus = "ende";
         $("pEndtitel").textContent = "Oje, Carina ist sauer.";
         $("pEndtext").textContent = "Nach " + Math.round(zeit) + " Sekunden war's zu lang ohne Berührung. Sie zieht schon ihre Jacke an.";
@@ -928,19 +984,27 @@ const S5 = (() => {
         $("pEnde").hidden = false; $("pNochmal").focus();
       }
     }
-    const dsy = modus === "gut" && du.ziel === null ? 1 - 0.05 * Math.sin(Math.min(1, endZeit / 1.4) * Math.PI) : 1;
-    setzeFigur("pD", du.x, BODEN - (du.laeuft ? Math.abs(Math.sin(du.phase)) * 3 : 0), du.dir, du.phase, du.laeuft, dsy, false);
-    const zittern = stimmung === "wuetend" ? (Math.random() - 0.5) * 3 : 0;
-    const blick = ca.laeuft ? ca.dir : (Math.sign(du.x - ca.x) || 1);
-    setzeFigur("pC", ca.x + zittern, BODEN - (ca.laeuft ? Math.abs(Math.sin(ca.phase)) * 3 : 0), blick, ca.phase, ca.laeuft, 1, true);
-    $("pWetter").setAttribute("transform", "translate(" + ca.x.toFixed(1) + "," + (BODEN - 187 + Math.sin(zeit * 3) * 3).toFixed(1) + ")");
-    LEUTE.forEach((g, k) => {
-      $("pG" + k).setAttribute("transform", "translate(" + g.x + "," + (BODEN - Math.abs(Math.sin(zeit * 2 + k)) * 2).toFixed(1) + ") scale(" + g.dir + ",1)");
-      zeichneBlase("pGB" + k, gBlasen[k], g.x, BODEN - 166, dt);
-    });
-    zeichneBlase("pB", blaseC, ca.x, BODEN - (stimmung === "froh" ? 166 : 212), dt);
+    // Zeichnen
+    const bob = du.laeuft ? Math.abs(Math.sin(du.phase)) * 6 : Math.abs(Math.sin(du.phase)) * 1.5;
+    $("pD").setAttribute("transform", "translate(" + du.x.toFixed(1) + "," + (VORNE_Y - bob).toFixed(1) + ") scale(" + GROSS + ")");
+    const zittern = stimmung === "wuetend" ? (Math.random() - 0.5) * 4 : 0;
+    const sacken = stimmung === "traurig" ? 5 : stimmung === "wuetend" ? -2 : 0;
+    $("pC").setAttribute("transform", "translate(" + (CA_X + zittern).toFixed(1) + "," + (VORNE_Y + sacken) + ") scale(" + GROSS + ")");
+    $("pWetter").setAttribute("transform", "translate(" + CA_X + "," + (286 + Math.sin(zeit * 3) * 3).toFixed(1) + ") scale(1.3)");
+    for (const v of besucher) {
+      const vb = v.laeuft ? Math.abs(Math.sin(zeit * 10 + v.x * 0.02)) * 4 : 0;
+      v.el.setAttribute("transform", "translate(" + v.x.toFixed(1) + "," + (HINTEN_Y - vb).toFixed(1) + ") scale(" + KLEIN + ")");
+      zeichneBlase(v.bid, v.b, v.x, HINTEN_Y - 150 * KLEIN, dt);
+    }
+    zeichneBlase("pB", blaseC, CA_X, 336, dt);
+    zeichneBlase("pDB", blaseD, du.x, 336, dt);
   }
-  $("pSvg").addEventListener("pointerdown", e => { if (modus !== "spiel") return; const x = svgX($("pSvg"), e); if (x !== null) du.ziel = Math.min(RECHTS, Math.max(LINKS, x)); });
+  $("pSvg").addEventListener("pointerdown", e => {
+    if (modus !== "spiel") return;
+    const x = svgX($("pSvg"), e); if (x === null) return;
+    const sd = seite(), grenze = CA_X + sd * ABSTAND;
+    du.ziel = sd < 0 ? Math.min(x, grenze) : Math.max(x, grenze);
+  });
   $("pLos").addEventListener("click", start);
   $("pNochmal").addEventListener("click", start);
   function taste(e, an) {
@@ -1087,7 +1151,7 @@ const S3 = (() => {
       '<div class="box" style="margin:14px 0"><h3>' + r.name + '</h3><p class="unter">' + r.unter + '</p>' +
       '<p style="font-weight:800;margin:0">Zutaten</p><ul class="zliste" style="margin-top:8px">' + zutaten.map(z => '<li>' + icon(z) + z + '</li>').join("") + '</ul>' +
       '<p style="font-weight:800;margin:0">So geht\'s</p><ol class="anleitung">' + r.schritte.map(x => '<li>' + x + '</li>').join("") + '</ol></div>' +
-      '<p><b>Guten Appetit! Und dann darfst du mit deinem Tag weitermachen.</b></p>' +
+      '<p><b>Guten Appetit! Zur Belohnung gibt es noch das ganze Rezept für dich.</b></p>' +
       '<div class="reihe"><button class="knopf zart" id="kKopie">Rezept kopieren</button><button class="knopf" id="kWeiter">Nächstes Rezept ziehen</button></div><p id="kKopieText" class="klein" style="margin:8px 0 0;color:var(--leise)"></p>';
     $("kKopie").onclick = () => {
       const text = r.name + "\n\nZutaten:\n" + zutaten.map(z => "- " + z).join("\n") + "\n\nSo geht's:\n" + r.schritte.map((x, i) => (i + 1) + ". " + x).join("\n");
@@ -1122,7 +1186,14 @@ function zeige(name) {
   if (SPIELE[name]) SPIELE[name].reset();
   scrollTo({top: 0});
 }
-$("zurueck").addEventListener("click", () => zeige(aktiv === "s3" ? "menu" : "s3"));
+$("zurueck").addEventListener("click", () => {
+  if (aktiv === "s3") {
+    // Zum Anfang: neues Spiel, alle erspielten Zutaten und das gezogene Rezept sind weg
+    const s = ladeKueche();
+    speichereKueche({rezept: null, vorrat: [], gekocht: s.gekocht || [], zubereitet: false});
+    zeige("menu");
+  } else zeige("s3");
+});
 document.querySelectorAll(".zurKueche").forEach(b => b.addEventListener("click", () => zeige("s3")));
 $("startLos").addEventListener("click", () => zeige("intro"));
 $("introLos").addEventListener("click", () => zeige("s3"));
