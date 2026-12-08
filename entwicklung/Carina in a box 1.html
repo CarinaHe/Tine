@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carina in the Box</title>
+<meta name="claude:search" content="Ein kleines Aufräumspiel im Browser: Eine Figur verteilt Schal, Socken, Jacke und Haube in einer Wohnung mit Wohnzimmer, Küche und Schlafzimmer, die Spielerin läuft hinterher und bringt alles in den Kasten. Eine Runde dauert etwa eine Minute und endet mit einem erleichterten Puh, geschafft. Gezeichneter Puppenhaus-Querschnitt, Steuerung per Antippen oder Pfeiltasten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* VOICE: frech und liebevoll, ein Insider-Witz zwischen zwei Freundinnen
+   IDEA: ein Puppenhaus-Querschnitt der Wohnung, in dem Gewand verstreut liegt
+   PICTURE: die Wohnung selbst ist das Spielfeld, zwei gezeichnete Figuren darin
+   COLOUR and TYPE: Tinten-Lila als Rahmen, Sonnengelb und Koralle wie bei der Box; Caveat + Nunito
+   LAYOUT: Titel, Anzeige, Spielfeld über die volle Breite, kurzer Hinweis darunter */
+:root{color-scheme:light dark;--bg:light-dark(#ffd54a,#1f1735);--ink:light-dark(#22183a,#fff1c2);--karte:light-dark(#fffdf5,#2e2450);--akzent:light-dark(#e8385f,#ff7a96);--leise:light-dark(#5a4a2a,#c9bfa0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,12px)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
+.knopf{background:#22183a;color:#ffd54a;border:0;border-radius:999px;padding:10px 26px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.kopf{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding-bottom:12px}
+.kopf h1{font-family:Caveat,cursive;font-size:clamp(40px,7vw,58px);line-height:1;margin:0}
+.anzeige{display:flex;flex-wrap:wrap;gap:8px}
+.anzeige div{background:var(--karte);border:2px solid var(--ink);border-radius:12px;padding:4px 12px;font-weight:700;white-space:nowrap}
+.anzeige b{font-variant-numeric:tabular-nums}
+</style>
+<header class="band kopf">
+  <h1>Carina in the Box</h1>
+  <div class="anzeige">
+    <div>Zeit <b id="zeit">0,0 s</b></div>
+    <div>Im Kasten <b id="kasten">0</b>/<b id="gesamt">18</b></div>
+    <div>In der Hand <b id="hand">0</b>/3</div>
+  </div>
+</header>
+
+<style>
+.szene{position:relative;max-width:1200px;margin:0 auto;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#22183a;touch-action:manipulation}
+.szene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.deckblatt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(34,24,58,.55)}
+.deckblatt[hidden]{display:none}
+.zettel{background:#fffdf5;color:#22183a;border:2px solid #22183a;border-radius:18px;box-shadow:6px 6px 0 #22183a;padding:clamp(14px,3vw,28px);max-width:440px;text-align:center;transform:rotate(-.8deg)}
+.zettel h2{font-family:Caveat,cursive;font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 6px}
+.zettel p{margin:0 0 12px}
+.zettel .klein{font-size:14px;color:#5a4a2a}
+.plopp{animation:plopp .35s ease;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes plopp{50%{transform:scale(1.06,.95)}}
+.puh{animation:puh 1.6s ease-out forwards;transform-box:fill-box}
+@keyframes puh{from{opacity:0;transform:translateY(10px)}25%{opacity:1}to{opacity:0;transform:translateY(-40px)}}
+.hilfe{max-width:1200px;margin:10px auto 0;color:var(--leise);font-size:15px;text-align:center}
+@media (max-width:600px){.szene{border-radius:12px}}
+</style>
+<main class="band" style="padding-top:0">
+  <div class="szene" id="szene">
+    <svg id="svg" viewBox="0 0 1200 520" role="img" aria-label="Wohnung mit Wohnzimmer, Küche und Schlafzimmer">
+      <defs>
+        <g id="i-schal"><path d="M-30-8Q-10-22 8-10Q22-2 30-14" stroke="#22183a" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M-30-8Q-10-22 8-10Q22-2 30-14" stroke="#e8385f" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-30-8Q-10-22 8-10Q22-2 30-14" stroke="#fff" stroke-width="10" fill="none" stroke-dasharray="4 9"/><path d="M30-14l4 8M26-12l2 9" stroke="#e8385f" stroke-width="3" stroke-linecap="round"/></g>
+        <g id="i-socken"><path d="M-20-34h11v20h12v12h-23z" fill="#5b8dd6" stroke="#22183a" stroke-width="2" stroke-linejoin="round"/><path d="M0-30h11v18h12v12h-23z" fill="#ffd54a" stroke="#22183a" stroke-width="2" stroke-linejoin="round"/></g>
+        <g id="i-jacke"><path d="M-28-2L-24-34L-9-42L0-34L9-42L24-34L28-2Z" fill="#3d6b4f" stroke="#22183a" stroke-width="2" stroke-linejoin="round"/><path d="M0-34V-2" stroke="#ffd54a" stroke-width="2"/><path d="M-24-34L-34-10M24-34L34-10" stroke="#22183a" stroke-width="9" stroke-linecap="round"/><path d="M-24-34L-34-10M24-34L34-10" stroke="#3d6b4f" stroke-width="6" stroke-linecap="round"/></g>
+        <g id="i-haube"><path d="M-19 0Q-21-30 0-31Q21-30 19 0Z" fill="#9b5de5" stroke="#22183a" stroke-width="2"/><rect x="-21" y="-8" width="42" height="9" rx="3" fill="#7b3fc4" stroke="#22183a" stroke-width="2"/><circle cy="-34" r="7" fill="#fff" stroke="#22183a" stroke-width="2"/></g>
+        <pattern id="dielen" width="120" height="25" patternUnits="userSpaceOnUse"><rect width="120" height="25" fill="#c98d5a"/><path d="M0 24.5H120M60 0V25" stroke="#a8703f" stroke-width="2"/></pattern>
+      </defs>
+
+      <!-- Wohnzimmer -->
+      <rect x="0" y="0" width="400" height="420" fill="#f6e7c8"/>
+      <rect x="40" y="90" width="130" height="120" rx="6" fill="#bfe3f5" stroke="#8b6f5a" stroke-width="8"/>
+      <path d="M105 90v120M40 150h130" stroke="#8b6f5a" stroke-width="5"/>
+      <path d="M360 410V200" stroke="#22183a" stroke-width="5"/><path d="M330 200h60l-12-45h-36z" fill="#ffd54a" stroke="#22183a" stroke-width="3"/>
+      <rect x="210" y="100" width="90" height="70" fill="#fff" stroke="#22183a" stroke-width="4"/><path d="M220 160l22-30 18 20 12-12 18 22z" fill="#5b8dd6"/>
+      <!-- Küche -->
+      <rect x="400" y="0" width="400" height="420" fill="#d9efe6"/>
+      <rect x="420" y="140" width="180" height="70" rx="4" fill="#f3f3f3" stroke="#22183a" stroke-width="3"/><path d="M510 140v70" stroke="#22183a" stroke-width="3"/>
+      <rect x="420" y="250" width="180" height="40" fill="#fff" opacity=".6"/><path d="M420 270h180M450 250v40M480 250v40M510 250v40M540 250v40M570 250v40" stroke="#b9d6cb" stroke-width="2"/>
+      <rect x="420" y="320" width="180" height="100" fill="#f3f3f3" stroke="#22183a" stroke-width="3"/><rect x="414" y="310" width="192" height="14" rx="3" fill="#8a6d5a" stroke="#22183a" stroke-width="3"/>
+      <ellipse cx="470" cy="306" rx="26" ry="5" fill="#22183a"/><rect x="452" y="282" width="36" height="24" rx="4" fill="#e8385f" stroke="#22183a" stroke-width="3"/>
+      <rect x="630" y="210" width="100" height="210" rx="10" fill="#fafafa" stroke="#22183a" stroke-width="3"/><path d="M630 280h100M715 230v30M715 300v40" stroke="#22183a" stroke-width="3"/>
+      <path d="M700 0v80" stroke="#22183a" stroke-width="2"/><path d="M675 80h50l-8 20h-34z" fill="#f08a24" stroke="#22183a" stroke-width="3"/>
+      <!-- Schlafzimmer -->
+      <rect x="800" y="0" width="400" height="420" fill="#e6defa"/>
+      <rect x="870" y="150" width="100" height="80" fill="#fff" stroke="#22183a" stroke-width="4"/><circle cx="920" cy="190" r="22" fill="#ffd54a"/>
+      <rect x="830" y="320" width="18" height="110" rx="4" fill="#8b6f5a" stroke="#22183a" stroke-width="3"/>
+      <rect x="840" y="370" width="200" height="50" rx="8" fill="#fff" stroke="#22183a" stroke-width="3"/>
+      <rect x="852" y="352" width="56" height="26" rx="12" fill="#fff" stroke="#22183a" stroke-width="3"/>
+      <path d="M915 366h120v50h-120z" fill="#5b8dd6" stroke="#22183a" stroke-width="3"/>
+      <g id="kastenbild">
+        <rect x="1060" y="180" width="125" height="250" rx="6" fill="#b07a4e" stroke="#22183a" stroke-width="4"/>
+        <path d="M1122 186v238" stroke="#22183a" stroke-width="3"/><circle cx="1114" cy="310" r="4" fill="#22183a"/><circle cx="1130" cy="310" r="4" fill="#22183a"/>
+        <text x="1122" y="168" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#22183a">Kasten</text>
+      </g>
+      <!-- Wände, Boden, Raumnamen -->
+      <rect x="0" y="420" width="1200" height="100" fill="url(#dielen)"/>
+      <ellipse cx="210" cy="478" rx="150" ry="22" fill="#e8385f" opacity=".45"/>
+      <path d="M396 0h8v300h-8zM796 0h8v300h-8z" fill="#8b6f5a"/>
+      <rect x="0" y="0" width="1200" height="14" fill="#8b6f5a"/>
+      <g font-family="Caveat,cursive" font-size="30" fill="#22183a" opacity=".55" text-anchor="middle"><text x="200" y="52">Wohnzimmer</text><text x="600" y="52">Küche</text><text x="1000" y="52">Schlafzimmer</text></g>
+      <!-- Sofa (vor dem Boden, damit Carina darauf liegen kann) -->
+      <g id="sofa"><rect x="90" y="340" width="220" height="70" rx="14" fill="#4f7cac" stroke="#22183a" stroke-width="3"/><rect x="78" y="398" width="244" height="48" rx="12" fill="#5d8cc0" stroke="#22183a" stroke-width="3"/><rect x="66" y="368" width="32" height="80" rx="12" fill="#4f7cac" stroke="#22183a" stroke-width="3"/><rect x="302" y="368" width="32" height="80" rx="12" fill="#4f7cac" stroke="#22183a" stroke-width="3"/><path d="M95 446v14M305 446v14" stroke="#22183a" stroke-width="6"/></g>
+
+      <g id="teile"></g>
+
+      <!-- Carina: größer, lange blonde Haare, Hoodie und Jogginghose -->
+      <g id="carina">
+        <path d="M-25-150Q-25-174 0-174Q25-174 25-150L27-100L-27-100Z" fill="#f1d27a" stroke="#22183a" stroke-width="2"/>
+        <g id="cB1"><rect x="-15" y="-74" width="14" height="72" rx="4" fill="#8d93a0" stroke="#22183a" stroke-width="2"/><rect x="-19" y="-8" width="24" height="10" rx="4" fill="#fff" stroke="#22183a" stroke-width="2"/></g>
+        <g id="cB2"><rect x="1" y="-74" width="14" height="72" rx="4" fill="#8d93a0" stroke="#22183a" stroke-width="2"/><rect x="-1" y="-8" width="24" height="10" rx="4" fill="#fff" stroke="#22183a" stroke-width="2"/><path d="M4-4h14" stroke="#e8385f" stroke-width="2"/></g>
+        <path d="M-25-70L-22-126Q0-134 22-126L25-70Z" fill="#f08a24" stroke="#22183a" stroke-width="2"/>
+        <path d="M-12-92h24v12h-24z" fill="#d9731a" stroke="#22183a" stroke-width="1.5"/>
+        <rect x="-32" y="-124" width="11" height="50" rx="5" fill="#f08a24" stroke="#22183a" stroke-width="2"/><rect x="21" y="-124" width="11" height="50" rx="5" fill="#f08a24" stroke="#22183a" stroke-width="2"/>
+        <circle cx="-26" cy="-72" r="6" fill="#f2c9a5" stroke="#22183a" stroke-width="2"/><circle cx="26" cy="-72" r="6" fill="#f2c9a5" stroke="#22183a" stroke-width="2"/>
+        <circle cy="-148" r="19" fill="#f2c9a5" stroke="#22183a" stroke-width="2"/>
+        <path d="M-20-152Q-14-170 0-170Q16-170 20-152Q6-162-20-152Z" fill="#f1d27a" stroke="#22183a" stroke-width="2"/>
+        <circle cx="7" cy="-148" r="2.5" fill="#22183a"/><path d="M2-139q6 4 11 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- Du: kurze brünette Haare, Brille, stylischer Blazer -->
+      <g id="du">
+        <g id="dB1"><rect x="-15" y="-62" width="14" height="60" fill="#2b2d42" stroke="#22183a" stroke-width="2"/><rect x="-19" y="-7" width="22" height="9" rx="4" fill="#fff" stroke="#22183a" stroke-width="2"/></g>
+        <g id="dB2"><rect x="1" y="-62" width="14" height="60" fill="#2b2d42" stroke="#22183a" stroke-width="2"/><rect x="-1" y="-7" width="22" height="9" rx="4" fill="#fff" stroke="#22183a" stroke-width="2"/></g>
+        <path d="M-23-58L-20-110Q0-118 20-110L23-58Z" fill="#1f8a8a" stroke="#22183a" stroke-width="2"/>
+        <path d="M-7-113L0-88L7-113Z" fill="#fff" stroke="#22183a" stroke-width="1.5"/>
+        <rect x="-29" y="-108" width="10" height="44" rx="5" fill="#1f8a8a" stroke="#22183a" stroke-width="2"/><rect x="19" y="-108" width="10" height="44" rx="5" fill="#1f8a8a" stroke="#22183a" stroke-width="2"/>
+        <circle cy="-130" r="18" fill="#f2c9a5" stroke="#22183a" stroke-width="2"/>
+        <path d="M-21-122Q-24-152 0-152Q24-152 21-122L20-114Q14-112 14-122Q15-138 2-139Q-12-138-14-124Q-15-112-21-114Z" fill="#5a3825" stroke="#22183a" stroke-width="2"/>
+        <g fill="none" stroke="#22183a" stroke-width="2.2"><circle cx="1" cy="-129" r="6"/><circle cx="15" cy="-129" r="6"/><path d="M7-129h2"/></g>
+        <path d="M4-119q5 3 9 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g id="trage" transform="translate(20,-80)"></g>
+      </g>
+
+      <g id="blase" opacity="0"><rect id="blaseR" rx="12" height="40" fill="#fff" stroke="#22183a" stroke-width="2.5"/><path id="blaseS" d="M0 0l10 14l8-14z" fill="#fff" stroke="#22183a" stroke-width="2.5" stroke-linejoin="round"/><text id="blaseT" font-family="Nunito,sans-serif" font-weight="700" font-size="19" fill="#22183a"></text></g>
+      <g id="effekte"></g>
+    </svg>
+
+    <div class="deckblatt" id="start">
+      <div class="zettel">
+        <h2>Carina war da. Schon wieder.</h2>
+        <p>Überall liegt Gewand herum. Lauf hinterher und bring alles in den Kasten im Schlafzimmer. Du kannst drei Teile auf einmal tragen.</p>
+        <button class="knopf" id="los">Los geht's</button>
+        <p class="klein" style="margin:10px 0 0">Antippen, wohin du gehen willst, oder Pfeiltasten.</p>
+      </div>
+    </div>
+    <div class="deckblatt" id="ende" hidden>
+      <div class="zettel">
+        <h2>Puh, geschafft.</h2>
+        <p id="endtext"></p>
+        <p><b>Jetzt darfst du mit deinem Tag weitermachen.</b></p>
+        <button class="knopf" id="nochmal">Nochmal (aber nur einmal!)</button>
+      </div>
+    </div>
+  </div>
+  <p class="hilfe">Am Handy am besten quer halten.</p>
+</main>
+
+<script>
+{
+// ===== HIER ANPASSEN =====
+const ANZAHL = 18;            // so viele Teile lässt Carina fallen
+const MAX_TRAGEN = 3;         // so viele Teile passen in die Hände
+const SPRUECHE = ["Ups.", "Das brauch ich gleich wieder!", "Liegt da mit Absicht.", "Ich räum's später weg. Ehrlich.", "Ist das meins?", "Hier ist es gemütlicher.", "Nur kurz abgelegt!", "Kunst!"];
+const SPRUCH_CHAOS = "Sieht doch wohnlich aus!";
+const SPRUCH_FERTIG = "Zzz…";
+// ===== ENDE ANPASSEN =====
+
+const ARTEN = ["schal", "socken", "jacke", "haube"];
+const BODEN = 480, KASTEN_X = 1050, LINKS = 40, RECHTS = 1020;
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const svg = $("svg");
+$("gesamt").textContent = ANZAHL;
+
+let modus = "start", zeit = 0, imKasten = 0, teile = [], letzteZeit = 0, chaosGesagt = false, puhZeit = 0;
+let du = {}, ca = {}, blase = {text: "", rest: 0};
+const tasten = {links: false, rechts: false};
+
+function zuruecksetzen() {
+  zeit = 0; imKasten = 0; chaosGesagt = false; puhZeit = 0;
+  teile.forEach(t => t.el.remove()); teile = [];
+  du = {x: 620, ziel: null, dir: -1, phase: 0, tragen: []};
+  ca = {x: 160, ziel: 500, dir: 1, phase: 0, naechster: 0.8, gedroppt: 0, liegt: false};
+  blase = {text: "", rest: 0};
+  $("effekte").innerHTML = "";
+  zeichneTrage(); anzeige();
+}
+
+function anzeige() {
+  $("zeit").textContent = zeit.toFixed(1).replace(".", ",") + " s";
+  $("kasten").textContent = imKasten;
+  $("hand").textContent = du.tragen.length;
+}
+
+function sag(text, sek) { blase.text = text; blase.rest = sek; $("blaseT").textContent = text; }
+
+function zeichneTrage() {
+  $("trage").innerHTML = du.tragen.map((a, i) => '<use href="#i-' + a + '" transform="translate(0,' + (-i * 12) + ') scale(.6)"/>').join("");
+}
+
+function laufen(f, tempo, dt) {
+  if (f.ziel === null) return false;
+  const d = f.ziel - f.x, schritt = tempo * dt;
+  if (Math.abs(d) <= schritt) { f.x = f.ziel; f.ziel = null; return false; }
+  f.dir = Math.sign(d); f.x += f.dir * schritt; f.phase += dt * 11;
+  return true;
+}
+
+function fallenLassen() {
+  const art = ARTEN[Math.floor(Math.random() * ARTEN.length)];
+  const x = Math.min(RECHTS, Math.max(LINKS, ca.x + (Math.random() * 30 - 15)));
+  const y = BODEN + 6 + Math.random() * 20;
+  const el = document.createElementNS(NS, "use");
+  el.setAttribute("href", "#i-" + art);
+  el.setAttribute("transform", "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ") rotate(" + (Math.random() * 30 - 15).toFixed(0) + ")");
+  $("teile").appendChild(el);
+  teile.push({art, x, el});
+  ca.gedroppt++;
+  if (teile.length >= 8 && !chaosGesagt) { chaosGesagt = true; sag(SPRUCH_CHAOS, 2.2); }
+  else if (Math.random() < 0.55) sag(SPRUECHE[Math.floor(Math.random() * SPRUECHE.length)], 1.8);
+}
+
+function effekt(x, y, text) {
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", "middle");
+  t.setAttribute("font-family", "Caveat,cursive"); t.setAttribute("font-size", "40"); t.setAttribute("fill", "#22183a");
+  t.setAttribute("class", "puh"); t.textContent = text;
+  $("effekte").appendChild(t);
+  setTimeout(() => t.remove(), 1700);
+}
+
+function schritt(dt) {
+  zeit += dt;
+
+  // Du
+  if (tasten.links || tasten.rechts) {
+    du.ziel = null; du.dir = tasten.links ? -1 : 1; du.phase += dt * 11;
+    du.x = Math.min(1150, Math.max(LINKS, du.x + du.dir * 330 * dt));
+    du.laeuft = true;
+  } else du.laeuft = laufen(du, 330, dt);
+  if (du.tragen.length < MAX_TRAGEN) {
+    const i = teile.findIndex(t => Math.abs(t.x - du.x) < 45);
+    if (i >= 0) { const t = teile.splice(i, 1)[0]; t.el.remove(); du.tragen.push(t.art); zeichneTrage(); }
+  }
+  if (du.x >= KASTEN_X && du.tragen.length) {
+    imKasten += du.tragen.length; effekt(1122, 160, "+" + du.tragen.length);
+    du.tragen = []; zeichneTrage();
+    const k = $("kastenbild"); k.classList.remove("plopp"); void k.getBBox(); k.classList.add("plopp");
+  }
+
+  // Carina
+  if (ca.gedroppt < ANZAHL) {
+    if (!laufen(ca, 175, dt)) {
+      let z; do { z = LINKS + Math.random() * (RECHTS - LINKS); } while (Math.abs(z - ca.x) < 200);
+      ca.ziel = z;
+    }
+    ca.laeuft = true;
+    ca.naechster -= dt;
+    if (ca.naechster <= 0) { fallenLassen(); ca.naechster = 0.9 + Math.random() * 1.2; }
+  } else if (!ca.liegt) {
+    ca.ziel = 290; ca.laeuft = laufen(ca, 175, dt);
+    if (!ca.laeuft && ca.ziel === null) { ca.liegt = true; sag(SPRUCH_FERTIG, 999); }
+  }
+
+  if (ca.gedroppt >= ANZAHL && teile.length === 0 && du.tragen.length === 0) {
+    modus = "puh"; puhZeit = 0; blase.rest = 0;
+    effekt(du.x, BODEN - 180, "puuuh…");
+  }
+  anzeige();
+}
+
+function beinWinkel(f) { return f.laeuft ? Math.sin(f.phase) * 24 : 0; }
+
+function zeichne(dt) {
+  // Du
+  let sy = 1;
+  if (modus === "puh") sy = 1 - 0.05 * Math.sin(Math.min(1, puhZeit / 1.4) * Math.PI);
+  const bobD = du.laeuft ? -Math.abs(Math.sin(du.phase)) * 4 : 0;
+  $("du").setAttribute("transform", "translate(" + du.x.toFixed(1) + "," + (BODEN + bobD).toFixed(1) + ") scale(" + du.dir + "," + sy.toFixed(3) + ")");
+  const wd = beinWinkel(du);
+  $("dB1").setAttribute("transform", "rotate(" + wd.toFixed(1) + ",-8,-60)");
+  $("dB2").setAttribute("transform", "rotate(" + (-wd).toFixed(1) + ",8,-60)");
+
+  // Carina
+  if (ca.liegt) {
+    $("carina").setAttribute("transform", "translate(285,402) rotate(-90)");
+    $("cB1").removeAttribute("transform"); $("cB2").removeAttribute("transform");
+  } else {
+    const bobC = ca.laeuft ? -Math.abs(Math.sin(ca.phase)) * 4 : 0;
+    $("carina").setAttribute("transform", "translate(" + ca.x.toFixed(1) + "," + (BODEN + bobC).toFixed(1) + ") scale(" + ca.dir + ",1)");
+    const wc = beinWinkel(ca);
+    $("cB1").setAttribute("transform", "rotate(" + wc.toFixed(1) + ",-8,-72)");
+    $("cB2").setAttribute("transform", "rotate(" + (-wc).toFixed(1) + ",8,-72)");
+  }
+
+  // Sprechblase
+  blase.rest -= dt;
+  const sichtbar = blase.rest > 0 && blase.text;
+  $("blase").setAttribute("opacity", sichtbar ? 1 : 0);
+  if (sichtbar) {
+    const breite = blase.text.length * 10 + 28;
+    const kopfX = ca.liegt ? 140 : ca.x, kopfY = ca.liegt ? 330 : BODEN - 186;
+    const bx = Math.min(1190 - breite, Math.max(10, kopfX - breite / 2));
+    const by = kopfY - 50;
+    $("blaseR").setAttribute("x", bx); $("blaseR").setAttribute("y", by); $("blaseR").setAttribute("width", breite);
+    $("blaseT").setAttribute("x", bx + 14); $("blaseT").setAttribute("y", by + 27);
+    const sx = Math.min(bx + breite - 24, Math.max(bx + 8, kopfX - 9));
+    $("blaseS").setAttribute("transform", "translate(" + sx + "," + (by + 38) + ")");
+  }
+}
+
+function bestzeit(neu) {
+  let alt = null;
+  try { alt = parseFloat(localStorage.getItem("carina-box-bestzeit")); } catch (e) {}
+  if (isNaN(alt)) alt = null;
+  if (alt === null || neu < alt) { try { localStorage.setItem("carina-box-bestzeit", String(neu)); } catch (e) {} return {neu: true, wert: neu}; }
+  return {neu: false, wert: alt};
+}
+
+function schleife(t) {
+  const dt = Math.min(0.05, (t - letzteZeit) / 1000 || 0);
+  letzteZeit = t;
+  if (modus === "spiel") schritt(dt);
+  if (modus === "puh") {
+    puhZeit += dt;
+    if (puhZeit > 1.7) {
+      modus = "ende";
+      const b = bestzeit(zeit);
+      const z = s => s.toFixed(1).replace(".", ",") + " Sekunden";
+      $("endtext").textContent = "Alles im Kasten, in " + z(zeit) + ". " + (b.neu ? "Neue Bestzeit!" : "Bestzeit: " + z(b.wert) + ".");
+      $("ende").hidden = false;
+      $("nochmal").focus();
+    }
+  }
+  zeichne(dt);
+  requestAnimationFrame(schleife);
+}
+
+function starten() {
+  zuruecksetzen();
+  $("start").hidden = true; $("ende").hidden = true;
+  modus = "spiel";
+}
+
+svg.addEventListener("pointerdown", e => {
+  if (modus !== "spiel") return;
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  const m = svg.getScreenCTM(); if (!m) return;
+  du.ziel = Math.min(1150, Math.max(LINKS, p.matrixTransform(m.inverse()).x));
+});
+
+const richtung = k => (k === "ArrowLeft" || k === "a" || k === "A") ? "links" : (k === "ArrowRight" || k === "d" || k === "D") ? "rechts" : null;
+addEventListener("keydown", e => {
+  const r = richtung(e.key);
+  if (r && modus === "spiel") { tasten[r] = true; e.preventDefault(); }
+});
+addEventListener("keyup", e => { const r = richtung(e.key); if (r) tasten[r] = false; });
+addEventListener("blur", () => { tasten.links = tasten.rechts = false; });
+
+$("los").addEventListener("click", starten);
+$("nochmal").addEventListener("click", starten);
+
+zuruecksetzen();
+requestAnimationFrame(schleife);
+}
+</script>
+</body>
+</html>
