@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carina in a Box</title>
-<meta name="claude:search" content="Carina in a Box: eine kleine Spielesammlung im Browser mit einem Kochspiel als Hauptspiel: Man zieht ein echtes Rezept und erspielt sich fehlende Zutaten in drei Minispielen, einem Spiel, bei dem man unterwegs nah beieinander bleiben muss, einem Sortierspiel mit Gewand, Schuhen und Kleinkram und einem Timing-Spiel im Auto, bei dem man im richtigen Moment zu Wort kommen muss. Gezeichneter, verspielter Stil mit zwei Figuren.">
+<meta name="claude:search" content="Carina in a Box: eine kleine Spielesammlung im Browser mit einem Kochspiel als Hauptspiel: Man zieht ein echtes Rezept und erspielt sich fehlende Zutaten in drei Minispielen, einem Spiel, bei dem man unterwegs nah beieinander bleiben muss, einem Sortierspiel mit Gewand, Schuhen und Kleinkram und einem Timing-Spiel beim Picknick, bei dem man im richtigen Moment zu Wort kommen muss. Gezeichneter, verspielter Stil mit zwei Figuren.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -256,30 +256,25 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <div>Unterbrochen <b id="fFehler">0</b></div>
   </div>
   <div class="szene">
-    <svg id="fSvg" viewBox="0 0 1200 520" role="img" aria-label="Autofahrt, Carina redet, darunter der Redestrom">
+    <svg id="fSvg" viewBox="0 0 1200 520" role="img" aria-label="Romantisches Picknick auf einer Wiese, Carina redet, darunter der Redestrom">
       <defs>
-        <linearGradient id="fHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc8ea"/><stop offset="1" stop-color="#d8eef8"/></linearGradient>
+        <linearGradient id="fHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc8ea"/><stop offset="1" stop-color="#fbe3d6"/></linearGradient>
         <clipPath id="fClip"><rect x="20" y="402" width="1160" height="86" rx="16"/></clipPath>
       </defs>
-      <rect width="1200" height="340" fill="url(#fHimmel)"/>
-      <circle cx="1040" cy="80" r="38" fill="#ffd54a"/>
-      <g id="fBerge"><path id="fBergPfad" d="M0 280Q100 170 220 250T460 230T700 250T950 200T1200 280V340H0Z" fill="#9cc79a"/><use href="#fBergPfad" x="1200"/></g>
-      <g id="fNah"></g>
-      <rect y="330" width="1200" height="56" fill="#4a4560"/>
-      <path id="fStrich" d="M0 358H2400" stroke="#fff" stroke-width="5" stroke-dasharray="40 40"/>
-      <g id="fAuto">
-        <path d="M425 222L500 160Q520 148 560 146H740Q770 148 790 165L848 222Z" fill="#f6e7c8"/>
-        <g id="fD"></g><g id="fC"></g>
-        <ellipse cx="812" cy="214" rx="8" ry="22" fill="#22183a"/>
-        <path d="M425 222L500 160Q520 148 560 146H740Q770 148 790 165L848 222Z" fill="#bfe3f5" opacity=".28"/>
-        <path d="M380 304V256Q384 226 425 222H848Q900 226 905 258V304Z" fill="#e8385f" stroke="#22183a" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M425 222L500 160Q520 148 560 146H740Q770 148 790 165L848 222M655 146V222" fill="none" stroke="#e8385f" stroke-width="10" stroke-linejoin="round"/>
-        <path d="M425 222L500 160Q520 148 560 146H740Q770 148 790 165L848 222" fill="none" stroke="#22183a" stroke-width="3" stroke-linejoin="round" transform="translate(0,-5)"/>
-        <rect x="886" y="244" width="22" height="14" rx="4" fill="#ffd54a" stroke="#22183a" stroke-width="2"/>
-        <path d="M600 248h26M700 248h26" stroke="#22183a" stroke-width="4" stroke-linecap="round"/>
-        <g id="fRad1" transform="translate(480,306)"><circle r="32" fill="#22183a"/><circle r="15" fill="#d9d9e3"/><path d="M-15 0H15M0-15V15" stroke="#22183a" stroke-width="3"/></g>
-        <g id="fRad2" transform="translate(808,306)"><circle r="32" fill="#22183a"/><circle r="15" fill="#d9d9e3"/><path d="M-15 0H15M0-15V15" stroke="#22183a" stroke-width="3"/></g>
-      </g>
+      <rect width="1200" height="390" fill="url(#fHimmel)"/>
+      <circle cx="1060" cy="76" r="38" fill="#ffd54a"/>
+      <g id="fWolken" fill="#fff" opacity=".9"></g>
+      <path d="M0 250Q150 190 320 235T650 220T980 210T1200 235V390H0Z" fill="#9cc79a"/>
+      <path d="M0 285Q200 250 420 275T860 268T1200 280V390H0Z" fill="#8fcf7a"/>
+      <g id="fBlumen"></g>
+      <g id="fBaum"><rect x="128" y="150" width="26" height="160" rx="6" fill="#8b5a2b" stroke="#22183a" stroke-width="3"/><circle cx="141" cy="140" r="70" fill="#5f9e5a" stroke="#22183a" stroke-width="3"/><circle cx="96" cy="170" r="42" fill="#6fb06a" stroke="#22183a" stroke-width="3"/><circle cx="190" cy="165" r="46" fill="#6fb06a" stroke="#22183a" stroke-width="3"/><circle cx="120" cy="120" r="8" fill="#e8385f"/><circle cx="168" cy="140" r="8" fill="#e8385f"/><circle cx="100" cy="160" r="7" fill="#e8385f"/></g>
+      <defs><pattern id="fKaro" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#fff"/><rect width="18" height="18" fill="#e8385f"/><rect x="18" y="18" width="18" height="18" fill="#e8385f"/><path d="M0 18h36M18 0v36" stroke="#fff" stroke-width="2" opacity=".5"/></pattern></defs>
+      <path d="M420 300L880 300L960 370L340 370Z" fill="url(#fKaro)" stroke="#22183a" stroke-width="3" stroke-linejoin="round"/>
+      <g id="fKorb"><path d="M870 318h70l-8 44h-54z" fill="#c98d5a" stroke="#22183a" stroke-width="3" stroke-linejoin="round"/><path d="M870 330h70M872 342h66M874 354h62" stroke="#8b5a2b" stroke-width="2"/><path d="M878 318q27-34 54 0" fill="none" stroke="#8b5a2b" stroke-width="5"/></g>
+      <g transform="translate(0,18)"><ellipse cx="640" cy="340" rx="34" ry="9" fill="#fff" stroke="#22183a" stroke-width="2.5"/><circle cx="628" cy="336" r="6" fill="#e8385f" stroke="#22183a" stroke-width="1.5"/><circle cx="642" cy="333" r="6" fill="#e8385f" stroke="#22183a" stroke-width="1.5"/><circle cx="654" cy="338" r="6" fill="#e8385f" stroke="#22183a" stroke-width="1.5"/><path d="M626 330l2-4M640 327l2-4M652 332l2-4" stroke="#4f9a4a" stroke-width="2.5" stroke-linecap="round"/></g>
+      <g stroke="#22183a" stroke-width="2"><path d="M600 300v-22q-9-4-9-14h18q0 10-9 14" fill="#f9e3ea" opacity=".95"/><path d="M594 300h12"/><path d="M688 300v-22q-9-4-9-14h18q0 10-9 14" fill="#f9e3ea" opacity=".95"/><path d="M682 300h12"/></g>
+      <g id="fD"></g><g id="fC"></g>
+      <g id="fHerzen" font-family="Caveat,cursive" fill="#e8385f"></g>
       <rect y="386" width="1200" height="134" fill="#22183a"/>
       <rect x="20" y="402" width="1160" height="86" rx="16" fill="#2e2450"/>
       <g clip-path="url(#fClip)"><g id="fStrom"></g></g>
@@ -291,7 +286,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <div class="deckblatt" id="fStart">
       <div class="zettel">
         <h2>Carina in Fahrt</h2>
-        <p>Ihr sitzt im Auto, und Carina ist in Fahrt: Interessante Parallelen ... Buddhismus... Philosophie … Du willst nur deinen Satz loswerden. Tipp genau dann, wenn sie Luft holt, also wenn eine Lücke unter der gelben Linie ist.</p>
+        <p>Ihr macht ein Picknick und Carina ist im Redemodus und kaum zu bremsen: Interessante Parallelen ... Wissenschaft ... Buddhismus … Du willst nur deinen Satz loswerden. Tipp genau dann, wenn sie Luft holt, also wenn eine Lücke unter der gelben Linie ist.</p>
         <button class="knopf" id="fLos">Los geht's</button>
         <p class="klein" style="margin:10px 0 0">Irgendwo antippen, Leertaste oder der Knopf „Jetzt sagen!“.</p>
       </div>
@@ -678,13 +673,17 @@ const S4 = (() => {
   let modus, zeit, strecke, kacheln, spawnS, folge, teile, fehler, sperre, endZeit, t;
   const blaseC = {text: "", rest: 0}, blaseD = {text: "", rest: 0};
   $("fGesamt").textContent = FAHRT_SATZ.length;
-  // Bäume und Häuser am Straßenrand
-  let nah = "";
-  for (let x = 30; x < 1200; x += 90 + (x * 7) % 60) {
-    if ((x * 13) % 5 === 0) nah += '<rect x="' + x + '" y="262" width="70" height="68" fill="#f6e7c8" stroke="#22183a" stroke-width="3"/><path d="M' + (x - 8) + ' 264L' + (x + 35) + ' 226L' + (x + 78) + ' 264Z" fill="#e8385f" stroke="#22183a" stroke-width="3"/><rect x="' + (x + 24) + '" y="282" width="20" height="20" fill="#bfe3f5" stroke="#22183a" stroke-width="2"/>';
-    else nah += '<rect x="' + (x + 16) + '" y="292" width="10" height="38" fill="#8b5a2b"/><circle cx="' + (x + 21) + '" cy="276" r="' + (24 + (x % 3) * 5) + '" fill="#5f9e5a" stroke="#22183a" stroke-width="3"/>';
+  // Wolken (ziehen langsam) und Blumen auf der Wiese
+  const wolke = (x, y, k) => '<g transform="translate(' + x + ',' + y + ') scale(' + k + ')"><ellipse rx="46" ry="18"/><ellipse cx="-24" cy="-10" rx="24" ry="18"/><ellipse cx="16" cy="-16" rx="28" ry="22"/></g>';
+  const wolken = wolke(150, 70, 1) + wolke(520, 50, .8) + wolke(830, 95, 1.1) + wolke(1120, 40, .7);
+  $("fWolken").innerHTML = wolken + '<g transform="translate(1200,0)">' + wolken + '</g>';
+  let blumen = "";
+  for (let i = 0; i < 46; i++) {
+    const x = (i * 263) % 1200, y = 290 + (i * 37) % 95;
+    if (x > 330 && x < 970 && y > 295 && y < 372) continue;
+    blumen += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + ["#fff", "#ffd54a", "#f2a7c3", "#fff"][i % 4] + '" stroke="#22183a" stroke-width="1"/>';
   }
-  $("fNah").innerHTML = nah + '<g transform="translate(1200,0)">' + nah + '</g>';
+  $("fBlumen").innerHTML = blumen;
   $("fC").innerHTML = figurCarina("fC");
   $("fD").innerHTML = figurDu("fD");
   $("fBlaseC").innerHTML = blaseHTML("fBC");
@@ -767,18 +766,16 @@ const S4 = (() => {
       if (x + k.b < 0) { k.el.remove(); kacheln.splice(i, 1); continue; }
       k.el.setAttribute("transform", "translate(" + x.toFixed(1) + ",0)");
     }
-    $("fBerge").setAttribute("transform", "translate(" + (-(strecke * 0.15 % 1200)).toFixed(1) + ",0)");
-    $("fNah").setAttribute("transform", "translate(" + (-(strecke * 0.5 % 1200)).toFixed(1) + ",0)");
-    $("fStrich").setAttribute("stroke-dashoffset", (strecke * 1.1 % 80).toFixed(1));
-    const rot = (strecke * 1.1 / 32 * 57.3) % 360;
-    $("fRad1").setAttribute("transform", "translate(480,306) rotate(" + rot.toFixed(1) + ")");
-    $("fRad2").setAttribute("transform", "translate(808,306) rotate(" + rot.toFixed(1) + ")");
-    $("fAuto").setAttribute("transform", "translate(0," + (Math.sin(t * 11) * 1.5).toFixed(2) + ")");
+    $("fWolken").setAttribute("transform", "translate(" + (-(t * 12 % 1200)).toFixed(1) + ",0)");
+    if (Math.random() < dt * 0.6) effekt("fHerzen", 640 + (Math.random() - 0.5) * 60, 250, "♥", "#e8385f");
     const redet = modus === "spiel" || modus === "vorbei";
-    setzeFigur("fD", 590, 302, 1, 0, false, 1, false);
-    setzeFigur("fC", 745, 302, 1, 0, false, redet ? 1 + Math.abs(Math.sin(t * 14)) * 0.012 : 1, true);
-    zeichneBlase("fBC", blaseC, 745, 150, dt, 10, 1190, 800);
-    zeichneBlase("fBD", blaseD, 590, 90, dt, 10, 1190, 330);
+    // Beide sitzen auf der Decke, Beine nach vorne ausgestreckt, und schauen sich an
+    const K = 1.2, HUEFTE = 330;
+    setzeFigur("fD", 545, HUEFTE + 72 * K, K, 0, false, K, false);
+    setzeFigur("fC", 735, HUEFTE + 72 * K, -K, 0, false, redet ? K * (1 + Math.abs(Math.sin(t * 14)) * 0.012) : K, true);
+    ["fD", "fC"].forEach(p => { $(p + "1").setAttribute("transform", "rotate(-84,-8,-72)"); $(p + "2").setAttribute("transform", "rotate(-78,8,-72)"); });
+    zeichneBlase("fBC", blaseC, 735, 218, dt, 10, 1190, 820);
+    zeichneBlase("fBD", blaseD, 545, 140, dt, 10, 1190, 360);
   }
   $("fSvg").addEventListener("pointerdown", sagen);
   $("fJetzt").addEventListener("click", sagen);
