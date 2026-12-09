@@ -134,7 +134,6 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <rect x="186" y="215" width="28" height="95" fill="#e6c48f" opacity=".8"/>
       <text x="200" y="262" text-anchor="middle" font-family="Caveat,cursive" font-size="30" fill="#22183a">Inhalt: 1 × Carina</text>
       <text x="200" y="290" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#22183a" opacity=".7">bitte nicht schütteln</text>
-      <g font-family="Caveat,cursive" fill="#e8385f"><text x="70" y="120" font-size="34">♥</text><text x="318" y="104" font-size="28">♥</text><text x="300" y="150" font-size="20">♥</text></g>
     </svg>
     <h1>Carina in a Box</h1>
     <p>Die kleinen Freuden und Herausforderungen, die sie in dein Leben bringt.</p>
@@ -154,7 +153,6 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
         <rect x="320" y="14" width="84" height="176" rx="8" fill="#fafafa" stroke="#22183a" stroke-width="3"/><path d="M320 82h84M390 34v28M390 98v40" stroke="#22183a" stroke-width="3"/>
         <rect y="180" width="420" height="70" fill="url(#dielen)"/>
         <g id="iD"></g><g id="iC"></g>
-        <g font-family="Caveat,cursive" fill="#e8385f"><text x="204" y="26" font-size="24">♥</text><text x="222" y="14" font-size="16">♥</text></g>
       </svg>
       <button class="knopf gross" id="introLos">Ab in die Küche</button>
     </div>
@@ -274,7 +272,6 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <g transform="translate(0,18)"><ellipse cx="640" cy="340" rx="34" ry="9" fill="#fff" stroke="#22183a" stroke-width="2.5"/><circle cx="628" cy="336" r="6" fill="#e8385f" stroke="#22183a" stroke-width="1.5"/><circle cx="642" cy="333" r="6" fill="#e8385f" stroke="#22183a" stroke-width="1.5"/><circle cx="654" cy="338" r="6" fill="#e8385f" stroke="#22183a" stroke-width="1.5"/><path d="M626 330l2-4M640 327l2-4M652 332l2-4" stroke="#4f9a4a" stroke-width="2.5" stroke-linecap="round"/></g>
       <g stroke="#22183a" stroke-width="2"><path d="M600 300v-22q-9-4-9-14h18q0 10-9 14" fill="#f9e3ea" opacity=".95"/><path d="M594 300h12"/><path d="M688 300v-22q-9-4-9-14h18q0 10-9 14" fill="#f9e3ea" opacity=".95"/><path d="M682 300h12"/></g>
       <g id="fD"></g><g id="fC"></g>
-      <g id="fHerzen" font-family="Caveat,cursive" fill="#e8385f"></g>
       <rect y="386" width="1200" height="134" fill="#22183a"/>
       <rect x="20" y="402" width="1160" height="86" rx="16" fill="#2e2450"/>
       <g clip-path="url(#fClip)"><g id="fStrom"></g></g>
@@ -767,7 +764,6 @@ const S4 = (() => {
       k.el.setAttribute("transform", "translate(" + x.toFixed(1) + ",0)");
     }
     $("fWolken").setAttribute("transform", "translate(" + (-(t * 12 % 1200)).toFixed(1) + ",0)");
-    if (Math.random() < dt * 0.6) effekt("fHerzen", 640 + (Math.random() - 0.5) * 60, 250, "♥", "#e8385f");
     const redet = modus === "spiel" || modus === "vorbei";
     // Beide sitzen auf der Decke, Beine nach vorne ausgestreckt, und schauen sich an
     const K = 1.2, HUEFTE = 330;
