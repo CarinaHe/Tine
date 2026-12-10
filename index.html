@@ -434,6 +434,8 @@ const FAHRT_STOPP = "Moment, ich bin noch nicht fertig!";
 const FAHRT_ENDE = "Spannend! Das erinnert mich an Buddhismus …";
 // Unterwegs mit Carina
 const UNTERWEGS_DAUER = 35;
+const UNTERWEGS_TEMPO = 100;          // wie schnell ihr geht (vorher 150)
+const UNTERWEGS_HINDERNIS_ALLE = 3.6; // so viele Sekunden ungefähr zwischen zwei Hindernissen (vorher ca. 1,5)
 const UNTERWEGS_CARINA = ["Schau, ein Café!", "Da vorne links!", "Komm, weiter!", "Schöner Abend, oder?"];
 const UNTERWEGS_PASSANTEN = ["'tschuldigung!", "Hoppla!", "Pass doch auf!", "Sorry!"];
 const UNTERWEGS_HUND = ["Wuff!", "Wuff wuff!"];
@@ -871,7 +873,7 @@ const S5 = (() => {
   }
   function start() { reset(); $("pStart").hidden = true; modus = "spiel"; blaseC = {text: "Komm, gehen wir!", rest: 1.6}; }
   const anteil = () => Math.min(1, zeit / UNTERWEGS_DAUER);
-  const tempo = () => 150 + 70 * anteil();
+  const tempo = () => UNTERWEGS_TEMPO * (1 + 0.4 * anteil());
   function anzeige() {
     $("pZeit").textContent = Math.floor(Math.min(zeit, UNTERWEGS_DAUER)) + " s";
     $("pAnzahl").textContent = anzahl;
@@ -909,7 +911,7 @@ const S5 = (() => {
       laune -= (7 + 6 * a) * dt; minLaune = Math.min(minLaune, laune);
       // Neues von rechts
       naechstes -= dt;
-      if (naechstes <= 0) { neuesDing(); naechstes = Math.max(0.75, 2 - 1.1 * a) + Math.random() * 0.9; }
+      if (naechstes <= 0) { neuesDing(); naechstes = UNTERWEGS_HINDERNIS_ALLE * (1.2 - 0.4 * a) * (0.75 + Math.random() * 0.5); }
       // Deine Bewegung: zurückfallen, aufholen, Rückstoß
       du.stolper = Math.max(0, du.stolper - dt);
       const vor = (aufholen || tasten.rechts) && du.stolper === 0 ? 230 : 0;
